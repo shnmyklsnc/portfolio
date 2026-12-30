@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shan Dela Cruz, music</title>
+<meta name="description" content="Choirmaster, tenor, composer and sound designer in the Philippines, and the tools I build for musicians.">
+<meta property="og:title" content="Shan Dela Cruz, music">
+<meta property="og:description" content="Choirmaster, tenor, composer and sound designer in the Philippines, and the tools I build for musicians.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shan-seneca-portfolio.web.app/music">
+<meta property="og:image" content="https://shan-seneca-portfolio.web.app/img/share-music.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+25&family=Figtree:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <span class="face" id="face">
+      <img src="img/shan.webp" width="560" height="560" alt="Shan Dela Cruz">
+      <canvas id="face-pixel" width="24" height="24" aria-hidden="true"></canvas>
+    </span>
+    <div class="hello">
+      <h1>Music came first.</h1>
+      <p class="lead">I'm Shan Dela Cruz. I conduct, sing, compose and arrange. Music was the course I wanted long before computer science, and I taught myself most of it.</p>
+      <p class="facts">
+        <span>Choir, orchestra, pop, electronic</span>
+        <span>Guitar and piano</span>
+        <span>Tenor</span>
+      </p>
+      <nav class="links" aria-label="Contact">
+        <a href="mailto:shnmyklsnc.work@gmail.com">Email</a>
+        <a href="index.html">My software work</a>
+      </nav>
+    </div>
+  </header>
+
+  <figure class="office" id="choir-figure">
+    <div class="stage"><canvas id="choir" role="img" aria-label="A pixel choir in four sections on a stage, with a conductor in front and the score below"></canvas></div>
+    <div class="panel choir-panel">
+      <div class="buttons">
+        <button type="button" class="small" id="sing">Sing</button>
+        <span class="mixes" id="sections" role="group" aria-label="Sections"><button type="button" aria-pressed="true" style="--k: #e2574c">Soprano</button><button type="button" aria-pressed="true" style="--k: #f0a929">Alto</button><button type="button" aria-pressed="true" style="--k: #4c9f70">Tenor</button><button type="button" aria-pressed="true" style="--k: #3b7dd8">Bass</button></span>
+      </div>
+    </div>
+    <figcaption><span class="tag">Mockup</span> Press Sing, then press a section to hush it. The voices are made by the page.</figcaption>
+  </figure>
+  <p class="note">All the scenes on this page are mockups with made-up data.</p>
+</div>
+
+<main>
+  <section class="sky" aria-labelledby="h-roles">
+    <canvas id="clouds" aria-hidden="true"></canvas>
+    <div class="wrap">
+      <h2 id="h-roles">Choirs, films and stages</h2>
+      <div class="roof"><canvas id="roof" aria-hidden="true"></canvas></div>
+      <ol class="jobs">
+        <li data-scene="rehearse">
+          <div class="floor"><canvas aria-hidden="true"></canvas></div>
+          <div class="text">
+            <p class="when">Choirmaster</p>
+            <h3>The ViSCA Polyphonics</h3>
+            <p class="where">Visayas State University, Leyte</p>
+            <p>This is the first choir I joined and the first I led. I also teach and conduct choirs in Los Baños.</p>
+            <button type="button" class="small">Warm up</button>
+          </div>
+        </li>
+        <li data-scene="chapel">
+          <div class="floor"><canvas aria-hidden="true"></canvas></div>
+          <div class="text">
+            <p class="when">Tenor 1</p>
+            <h3>UPLB Choral Ensemble and St. John Bosco Parish choir</h3>
+            <p class="where">Los Baños and Makati</p>
+            <p>I was a trainee of the Choral Ensemble before I became a Tenor 1 there. At St. John Bosco I sing under Nikko Villanueva and James Doak of the Philippine Madrigal Singers.</p>
+            <button type="button" class="small">Sing a verse</button>
+          </div>
+        </li>
+        <li data-scene="film">
+          <div class="floor"><canvas aria-hidden="true"></canvas></div>
+          <div class="text">
+            <p class="when">Composer and sound designer</p>
+            <h3>Films and games</h3>
+            <p class="where">With an entry in the Puregold CinePanalo Film Festival 2026</p>
+            <p>I write the music, make the sound effects and mix them.</p>
+            <button type="button" class="small">Next scene</button>
+          </div>
+        </li>
+        <li data-scene="single">
+          <div class="floor"><canvas aria-hidden="true"></canvas></div>
+          <div class="text">
+            <p class="when">Recording artist</p>
+            <h3>A debut single from the pandemic</h3>
+            <p class="where">On Spotify</p>
+            <p>I owe it to lockdown boredom. It placed among the top local pop and indie artists in Eastern Visayas.</p>
+            <button type="button" class="small">Play the record</button>
+          </div>
+        </li>
+        <li data-scene="band">
+          <div class="floor"><canvas aria-hidden="true"></canvas></div>
+          <div class="text">
+            <p class="when">Band and lessons</p>
+            <h3>Weddings, school shows and students</h3>
+            <p class="where">Guitar, piano and transcription</p>
+            <p>I have played in a pop and rock band, taught instruments, and written songs down by ear.</p>
+            <button type="button" class="small">Start a song</button>
+          </div>
+        </li>
+        <li data-scene="judge">
+          <div class="floor"><canvas aria-hidden="true"></canvas></div>
+          <div class="text">
+            <p class="when">Judge</p>
+            <h3>UPLB Tinig Dormer 2026</h3>
+            <p class="where">UPLB Alliance of Dormitory Associations</p>
+            <p>I have also judged high school chorales in my home province.</p>
+            <button type="button" class="small">Show the scores</button>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="h-tools">
+    <h2 id="h-tools">Tools I build for musicians</h2>
+    <p class="after">Variorum, Stage and Player are plugins for MuseScore Studio. They are not released yet.</p>
+    <div class="projects">
+      <article class="project" id="variorum" style="--c: #f3bd55">
+        <div class="text">
+          <h3><canvas data-icon="plugin" aria-hidden="true"></canvas>Variorum</h3>
+          <p class="tools">Compare and merge two versions of a score</p>
+          <p>The other version shows small and in color above your own, bar by bar, and you keep or take each change.</p>
+          <p>It also reads older versions from Git, so two people can work on one score.</p>
+        </div>
+        <figure class="window">
+          <figcaption class="bar"><span>Two versions, one score</span><span class="tag">Mockup</span></figcaption>
+          <div class="stage"><canvas id="compare" role="img" aria-label="Four bars of music. Two bars also show another version, small and orange, above them."></canvas></div>
+          <div class="panel">
+            <p id="compare-say" aria-live="polite"></p>
+            <div class="buttons"><button type="button" class="small plain" id="keep">Keep mine</button><button type="button" class="small" id="take">Take theirs</button></div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="project" id="stage-plugin" style="--c: #9fd0b0">
+        <div class="text">
+          <h3><canvas data-icon="seats" aria-hidden="true"></canvas>Stage</h3>
+          <p class="tools">Mix a score by seating its players</p>
+          <p>Seat the players on a stage and press Save. MuseScore's mixer gets their pan, volume and reverb.</p>
+          <p>It has ready seatings for orchestras, choirs and small groups.</p>
+        </div>
+        <figure class="window">
+          <figcaption class="bar"><span>Four players on a stage</span><span class="tag">Mockup</span></figcaption>
+          <div class="stage"><canvas id="stage" role="img" aria-label="A violin, a flute, a horn and a cello on a stage. Each player can be dragged to another seat."></canvas><div class="tags" id="stage-tags" aria-hidden="true"></div></div>
+          <div class="panel">
+            <div class="buttons">
+              <button type="button" class="small" id="stage-play">Play</button>
+              <span class="mixes" id="stage-mixes" role="group" aria-label="Mix"><button type="button" data-mix="hall" aria-pressed="true">Concert hall</button><button type="button" data-mix="film" aria-pressed="false">Film</button><button type="button" data-mix="close" aria-pressed="false">Close</button></span>
+            </div>
+            <p>Drag a player and listen. The real plugin sets the mixer when you save.</p>
+          </div>
+        </figure>
+      </article>
+
+      <article class="project" id="player" style="--c: #8db4ec">
+        <div class="text">
+          <h3><canvas data-icon="reel" aria-hidden="true"></canvas>Player</h3>
+          <p class="tools">Keep a score in time with a film</p>
+          <p>A film or a recording plays along with the score. The magnet bends the tempo until a barline lands on the next cut.</p>
+          <p>It also exports the film with cues for the conductor.</p>
+        </div>
+        <figure class="window">
+          <figcaption class="bar"><span>Scoring to picture</span><span class="tag">Mockup</span></figcaption>
+          <div class="stage"><canvas id="cue" role="img" aria-label="A short film above four bars of music. Red flags mark its cuts."></canvas><div class="tags tempo" id="cue-tags" aria-hidden="true"></div></div>
+          <div class="panel">
+            <p>The flags are the film's cuts, and the numbers are the tempo of each bar.</p>
+            <div class="buttons"><button type="button" class="small" id="magnet">Magnet</button></div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="project" id="choir-software" style="--c: #f0b8c8">
+        <div class="text">
+          <h3><canvas data-icon="choir" aria-hidden="true"></canvas>Software for my choir</h3>
+          <p class="tools">TypeScript, Next.js, Flutter, Firebase</p>
+          <p>I built <a href="https://the-visca-polyphonics.vercel.app/" target="_blank" rel="noopener">the website</a> of The ViSCA Polyphonics, the choir I lead at Visayas State University.</p>
+          <p>I also wrote an app for its 46th anniversary, so the committee could check pre-registration payments.</p>
+        </div>
+        <figure class="window">
+          <figcaption class="bar"><span>Anniversary desk</span><span class="tag">Mockup</span></figcaption>
+          <div class="stage"><canvas id="register" role="img" aria-label="Guests line up at a desk with payment slips, then join the choir"></canvas></div>
+          <div class="panel"><div class="buttons"><button type="button" class="small" id="check-in">Check a payment</button><p id="checked" aria-live="polite">0 checked</p></div></div>
+        </figure>
+      </article>
+    </div>
+  </section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <h2>Need a choir piece, a score or sound for a film?</h2>
+    <p><a class="mail" href="mailto:shnmyklsnc.work@gmail.com">shnmyklsnc.work@gmail.com</a></p>
+    <p class="fine">MuseScore is a trademark of its owner. I am not affiliated with them.</p>
+  </footer>
+</div>
+
+<script src="pixel.js"></script>
+<script src="tabs.js"></script>
+<script src="sound.js"></script>
+<script src="choir.js"></script>
+<script src="floors-music.js"></script>
+<script src="building.js"></script>
+<script src="compare.js"></script>
+<script src="stage.js"></script>
+<script src="cue.js"></script>
+<script src="register.js"></script>
+</body>
+</html>

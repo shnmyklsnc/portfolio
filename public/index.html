@@ -36,6 +36,7 @@
         <a href="mailto:shnmyklsnc.work@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/shanmykel-ace-dc/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/shnmyklsnc" target="_blank" rel="noopener">GitHub</a>
+        <a href="music.html">Music</a>
         <a href="Shanmykel-Dela-Cruz-Resume.pdf" target="_blank" rel="noopener">Resume<svg class="out" viewBox="0 0 9 9" aria-hidden="true"><path d="M3 0h6v6H7V3.4L1.4 9 0 7.6 5.6 2H3z"/></svg></a>
       </nav>
     </div>
@@ -320,6 +321,62 @@
         </div>
       </article>
 
+      <article class="project" id="plugins" style="--c: #d9b38c">
+        <div class="text">
+          <h3><canvas data-icon="plugin" aria-hidden="true"></canvas>Plugins for MuseScore Studio</h3>
+          <p class="tools">QML, JavaScript, C++, Python</p>
+          <p>Three plugins for the music notation app. Variorum compares two versions of a score and merges them change by change, as Git does with code.</p>
+          <p>Stage seats the players and sets the mixer from their places. Player keeps a score in time with a film or a recording. They are not released yet.</p>
+          <p>The music behind them is on <a href="music.html">my music page</a>.</p>
+        </div>
+        <figure class="window">
+          <figcaption class="bar"><span>Tools for musicians</span><span class="tag">Mockup</span></figcaption>
+          <div class="tabs" role="tablist" aria-label="Plugins">
+            <button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="true">Variorum</button>
+            <button role="tab" id="tab-stage" aria-controls="panel-stage" aria-selected="false" tabindex="-1">Stage</button>
+            <button role="tab" id="tab-cue" aria-controls="panel-cue" aria-selected="false" tabindex="-1">Player</button>
+          </div>
+          <div role="tabpanel" id="panel-compare" aria-labelledby="tab-compare">
+          <div class="stage"><canvas id="compare" role="img" aria-label="Four bars of music. Two bars also show another version, small and orange, above them."></canvas></div>
+          <div class="panel">
+            <p id="compare-say" aria-live="polite"></p>
+            <div class="buttons"><button type="button" class="small plain" id="keep">Keep mine</button><button type="button" class="small" id="take">Take theirs</button></div>
+          </div>
+          </div>
+          <div role="tabpanel" id="panel-stage" aria-labelledby="tab-stage" hidden>
+          <div class="stage"><canvas id="stage" role="img" aria-label="A violin, a flute, a horn and a cello on a stage. Each player can be dragged to another seat."></canvas><div class="tags" id="stage-tags" aria-hidden="true"></div></div>
+          <div class="panel">
+            <div class="buttons">
+              <button type="button" class="small" id="stage-play">Play</button>
+              <span class="mixes" id="stage-mixes" role="group" aria-label="Mix"><button type="button" data-mix="hall" aria-pressed="true">Concert hall</button><button type="button" data-mix="film" aria-pressed="false">Film</button><button type="button" data-mix="close" aria-pressed="false">Close</button></span>
+            </div>
+            <p>Drag a player and listen. The real plugin sets the mixer when you save.</p>
+          </div>
+          </div>
+          <div role="tabpanel" id="panel-cue" aria-labelledby="tab-cue" hidden>
+          <div class="stage"><canvas id="cue" role="img" aria-label="A short film above four bars of music. Red flags mark its cuts."></canvas><div class="tags tempo" id="cue-tags" aria-hidden="true"></div></div>
+          <div class="panel">
+            <p>The flags are the film's cuts, and the numbers are the tempo of each bar.</p>
+            <div class="buttons"><button type="button" class="small" id="magnet">Magnet</button></div>
+          </div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="project" id="choir-software" style="--c: #f0b8c8">
+        <div class="text">
+          <h3><canvas data-icon="choir" aria-hidden="true"></canvas>Software for my choir</h3>
+          <p class="tools">TypeScript, Next.js, Flutter, Firebase</p>
+          <p>I built <a href="https://the-visca-polyphonics.vercel.app/" target="_blank" rel="noopener">the website</a> of The ViSCA Polyphonics, the choir I lead at Visayas State University.</p>
+          <p>I also wrote an app for its 46th anniversary, so the committee could check pre-registration payments.</p>
+        </div>
+        <figure class="window">
+          <figcaption class="bar"><span>Anniversary desk</span><span class="tag">Mockup</span></figcaption>
+          <div class="stage"><canvas id="register" role="img" aria-label="Guests line up at a desk with payment slips, then join the choir"></canvas></div>
+          <div class="panel"><div class="buttons"><button type="button" class="small" id="check-in">Check a payment</button><p id="checked" aria-live="polite">0 checked</p></div></div>
+        </figure>
+      </article>
+
       <article class="project" id="class-app" style="--c: #ef9184">
         <div class="text">
           <h3><canvas data-icon="school" aria-hidden="true"></canvas>Class management web app</h3>
@@ -349,13 +406,20 @@
 </div>
 
 <script src="pixel.js"></script>
+<script src="tabs.js"></script>
 <script src="office.js"></script>
+<script src="floors-work.js"></script>
 <script src="building.js"></script>
 <script src="pool.js"></script>
 <script src="grader.js"></script>
 <script src="ticket.js"></script>
 <script src="campus.js"></script>
 <script src="birdview.js"></script>
+<script src="sound.js"></script>
+<script src="compare.js"></script>
+<script src="stage.js"></script>
+<script src="cue.js"></script>
+<script src="register.js"></script>
 <script src="classapp.js"></script>
 </body>
 </html>

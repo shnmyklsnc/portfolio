@@ -90,23 +90,6 @@
     drawEvents();
   });
 
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  const show = (tab) => tabs.forEach((t) => {
-    const on = t === tab;
-    t.setAttribute("aria-selected", on);
-    t.tabIndex = on ? 0 : -1;
-    $(t.getAttribute("aria-controls")).hidden = !on;
-  });
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => show(tab));
-    tab.addEventListener("keydown", (event) => {
-      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-      const next = tabs[(i + 1) % tabs.length];
-      show(next);
-      next.focus();
-    });
-  });
-
   messages.forEach(addMessage);
   drawEvents();
 })();

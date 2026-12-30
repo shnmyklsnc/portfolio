@@ -33,6 +33,9 @@ Each one is a mockup with made-up data, and you can play with all of them on the
 There are four more: `office.js` is the office above, `building.js` is the experience section as a building with an elevator, `campus.js` is the walk from one school to the next and `classapp.js` is homework that goes up in parts while a backup runs.
 `pixel.js` draws the small people and holds the helpers that every scene shares.
 
+The [music page](https://shan-seneca-portfolio.web.app/music) has its own: `choir.js` sings a chorale in four parts, `compare.js`, `stage.js` and `cue.js` are small copies of three MuseScore plugins, and `register.js` is an anniversary desk.
+`sound.js` makes every sound with Web Audio, and `building.js` draws the floors of `floors-work.js` or `floors-music.js`.
+
 ## Run it
 
 Open `public/index.html` in a browser, or serve the folder:
@@ -53,6 +56,6 @@ npm test
 |---|---|
 | `npm test -- <folder>` | runs the check and saves pictures of every size |
 | `node tests/look.mjs <folder> [width] [light\|dark]` | close-up pictures of each part |
-| `node tests/share.mjs` | draws the picture for shared links |
+| `node tests/share.mjs` | draws the pictures for shared links |
 | `node tests/readme.mjs [scene]` | records the GIFs in `docs/` (needs ffmpeg) |
 | `npx firebase-tools deploy --only hosting` | publishes the site |

@@ -78,6 +78,13 @@ function fitCanvas(canvas, height, after = () => {}) {
 
 const brush = (ctx) => (x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
 
+const SHAFT = 22; // the elevator's width in every building
+function drawTable(box, x, y, w) {
+  box(x, y - 13, w, 3, "#a86b42"); box(x, y - 10, w, 5, "#8a5434");
+  box(x + 1, y - 5, 3, 5, "#6b3f27"); box(x + w - 4, y - 5, 3, 5, "#6b3f27");
+}
+function drawScreen(box, x, y, color) { box(x, y, 14, 10, "#3a3346"); box(x + 1, y + 1, 12, 7, color); box(x + 5, y + 10, 4, 2, "#3a3346"); }
+
 // Where the pointer is on a canvas, in canvas pixels.
 function spotOn(canvas, event) {
   const r = canvas.getBoundingClientRect();
@@ -90,6 +97,10 @@ const ICONS = {
   grader: ["..kkkkkk....", "..kwwwwkk...", "..kwwwwwk...", "..kwrrwwk...", "..kwwwwwk...", "..kwrrrwk...", "..kwwwwwk.g.", "..kwrrwwkgg.", "..kwwwwwgg..", "..kwwgwggk..", "..kwwwgkkk..", "..kkkkkk...."],
   ticket: ["............", "............", ".kkkkkkkkkk.", ".kyyyyykyyk.", "..kyyyykyk..", "..kyyyykyk..", ".kyyyyykyyk.", ".kyyyyyyyyk.", ".kyyyyykyyk.", ".kkkkkkkkkk.", "............", "............"],
   bird: ["............", "...kkkkkk...", "..kbbbbbbk..", ".kbbccccbbk.", ".kbccyyccbk.", ".kbcyrrycbk.", ".kbcyrrycbk.", ".kbccyyccbk.", ".kbbccccbbk.", "..kbbbbbbk..", "...kkkkkk...", "............"],
+  plugin: ["............", "....kkkkkkk.", "....krrrrrk.", "....kkkkkkk.", "....k.....k.", "....k.....k.", "....k.....k.", "..kkk...kkk.", ".krrk..krrk.", ".krrk..krrk.", "..kk....kk..", "............"],
+  choir: ["............", "..kk....kk..", ".kwwk..kwwk.", ".kwwk..kwwk.", "..kk....kk..", ".krrk..kbbk.", "krrrrkkbbbbk", "krrrrkkbbbbk", "krrrrkkbbbbk", "kkkkkkkkkkkk", "............", "............"],
+  seats: ["............", "....kkkk....", "..kkyyyykk..", ".kyykkkkyyk.", ".kykg..gkyk.", "kyk......kyk", "kykg....gkyk", "kyk..kk..kyk", "kkk.krrk.kkk", "....krrk....", ".....kk.....", "............"],
+  reel: ["............", "...kkkkkk...", "..kwwwwwwk..", ".kwwkwwkwwk.", ".kwwwwwwwwk.", ".kwkwkkwkwk.", ".kwkwkkwkwk.", ".kwwwwwwwwk.", ".kwwkwwkwwk.", "..kwwwwwwkkk", "...kkkkkk.kk", "............"],
   school: [".....kk.....", "...kkrrkk...", ".kkrrrrrrkk.", "krrrrrrrrrrk", ".kwwwwwwwwk.", ".kwbbwwbbwk.", ".kwbbwwbbwk.", ".kwwwwwwwwk.", ".kwbbkkbbwk.", ".kwbbkkbbwk.", ".kwwwkkwwwk.", ".kkkkkkkkkk."],
 };
 const PAINT = { k: "#231a35", w: "#fffaf0", b: "#7cc4e8", g: "#4c9f70", r: "#e2574c", y: "#f0a929", c: "#4fbec8" };

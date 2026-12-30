@@ -2,6 +2,7 @@
   "hosting": {
     "site": "shan-seneca-portfolio",
     "public": "public",
+    "cleanUrls": true,
     "ignore": ["firebase.json", "**/.*"],
     "headers": [
       { "source": "**/*.@(webp|svg|png)", "headers": [{ "key": "Cache-Control", "value": "max-age=604800" }] }

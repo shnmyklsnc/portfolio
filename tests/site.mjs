@@ -25,13 +25,14 @@ await new Promise((ready) => server.once("listening", ready));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch();
 
-for (const colorScheme of ["light", "dark"]) {
-  for (const [name, [width, height]] of Object.entries(sizes)) {
+for (const file of ["index", "music"]) for (const colorScheme of ["light", "dark"]) {
+  for (const [size, [width, height]] of Object.entries(sizes)) {
+    const name = `${file}-${size}`;
     const page = await browser.newPage({ viewport: { width, height }, colorScheme });
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
-    await page.goto(url, { waitUntil: "networkidle" });
+    await page.goto(`${url}${file}.html`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.querySelectorAll("img").forEach((i) => (i.loading = "eager")));
     await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth));
     assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= width, `${name}: scrolls sideways`);
@@ -92,6 +93,41 @@ assert.equal(await page.locator("#queue li").count(), 0);
 await page.click("#tab-timeline");
 assert.equal(await page.locator("#events li").count(), 9);
 if (out) await page.screenshot({ path: `${out}/demo-after.png` });
+
+
+// The music page: the choir, the three plugins and the desk
+await page.goto(`${url}music.html`);
+await page.click("#sing");
+assert.equal(await page.innerText("#sing"), "Stop");
+await page.locator("#sections button").nth(1).click();
+assert.equal(await page.locator("#sections button").nth(1).getAttribute("aria-pressed"), "false");
+for (const button of await page.locator(".jobs button").all()) await button.click();
+await page.click("#take");
+await page.click("#keep");
+assert.match(await page.innerText("#compare-say"), /1 of 2 changes/);
+const before = await page.locator("#stage-tags span").first().innerText();
+await page.locator("#stage").scrollIntoViewIfNeeded();
+const floor = await page.locator("#stage").boundingBox();
+await page.mouse.move(floor.x + floor.width * 0.21, floor.y + floor.height * 0.62);
+await page.mouse.down();
+await page.mouse.move(floor.x + floor.width * 0.6, floor.y + floor.height * 0.5, { steps: 5 });
+await page.mouse.up();
+assert.notEqual(await page.locator("#stage-tags span").first().innerText(), before);
+await page.click("#stage-play");
+assert.equal(await page.innerText("#sing"), "Sing", "one loop plays at a time");
+await page.click("#stage-play");
+await page.click("#magnet");
+await page.waitForFunction(() => document.querySelector("#cue-tags span").textContent === "77");
+await page.click("#check-in");
+await page.waitForFunction(() => document.querySelector("#checked").textContent === "1 checked", null, { timeout: 15000 });
+
+// The same plugins behind tabs on the main page
+await page.goto(url);
+await page.click("#tab-stage");
+assert.ok(await page.locator("#stage").isVisible());
+await page.waitForFunction(() => document.querySelector("#stage").width > 100);
+await page.click("#tab-cue");
+assert.ok(!(await page.locator("#stage").isVisible()));
 
 await browser.close();
 server.close();
