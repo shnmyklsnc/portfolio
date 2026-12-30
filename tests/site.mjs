@@ -129,6 +129,25 @@ await page.waitForFunction(() => document.querySelector("#stage").width > 100);
 await page.click("#tab-cue");
 assert.ok(!(await page.locator("#stage").isVisible()));
 
+// In a locked frame that starts with no width and then grows, as a phone's viewer opens a page
+for (const file of ["index", "music"]) {
+  const framed = await browser.newPage({ viewport: { width: 412, height: 800 } }), told = [];
+  await framed.addInitScript(() => addEventListener("error", (e) => console.log(`ERROR ${e.message}`)));
+  framed.on("console", (m) => { if (m.text().startsWith("ERROR")) told.push(m.text()); });
+  await framed.goto(url);
+  await framed.setContent(`<body style="margin:0"><iframe id="f" sandbox="allow-scripts" style="border:0;width:0;height:800px" src="${url}${file}.html"></iframe>`, { waitUntil: "networkidle" });
+  for (const width of [40, 120, 260, 340, 412, 380, 412]) { await framed.evaluate((w) => { document.getElementById("f").style.width = `${w}px`; }, width); await framed.waitForTimeout(120); }
+  const inside = framed.frames()[1];
+  for (let y = 0; y < 16; y++) { await inside.evaluate((at) => scrollTo(0, at), y * 700); await framed.waitForTimeout(80); }
+  if (file === "index") {
+    await inside.fill("#task-text", "Water the plant");
+    await inside.click("#task-form button");
+    assert.match(await inside.innerText("#tasks"), /Water the plant/);
+  }
+  assert.deepEqual(told, []);
+  await framed.close();
+}
+
 await browser.close();
 server.close();
 console.log("site ok");

@@ -206,7 +206,8 @@
     say.style.top = `${(who.y - 28) / H * r.height}px`;
   });
 
-  document.getElementById("task-form").addEventListener("submit", (event) => {
+  // The button, which Enter presses too: a locked preview refuses to submit a form
+  document.querySelector("#task-form button").addEventListener("click", (event) => {
     event.preventDefault();
     const input = document.getElementById("task-text"), text = input.value.trim();
     if (!text) return;
@@ -223,9 +224,9 @@
   add(IDEAS[1]);
   layout();
   let known = canvas.parentElement.clientWidth;
-  new ResizeObserver(() => {
+  new ResizeObserver(() => requestAnimationFrame(() => {
     if (canvas.parentElement.clientWidth === known) return;
     known = canvas.parentElement.clientWidth;
     layout();
-  }).observe(canvas.parentElement);
+  })).observe(canvas.parentElement);
 })();

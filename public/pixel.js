@@ -41,9 +41,10 @@ function drawNimp(ctx, x, y, look, t, { walk = 0, mood = "", face = 0, back = fa
 
 const PIXEL_STILL = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Calls draw(seconds passed, clock) while the canvas is on screen.
-function whileVisible(canvas, draw) {
+// Calls draw(seconds passed, clock) while the canvas is on screen and has a size.
+function whileVisible(canvas, scene) {
   let on = false, last = 0;
+  const draw = (dt, t) => { if (canvas.fitted !== false) scene(dt, t); };
   setTimeout(() => draw(0, performance.now() / 1000));
   const frame = (now) => {
     if (!on) return;
@@ -63,17 +64,19 @@ function whileVisible(canvas, draw) {
 function fitCanvas(canvas, height, after = () => {}) {
   const box = canvas.parentElement;
   let was = "";
+  canvas.fitted = false; // a viewer may open the page before giving it any width
   const fit = () => {
     const w = box.clientWidth, h = box.clientHeight, now = height ? `${w}` : `${w} ${h}`;
     if (!w || now === was) return;
     was = now;
+    canvas.fitted = true;
     canvas.scale = innerWidth >= 760 ? 3 : 2;
     canvas.width = Math.floor(w / canvas.scale);
     canvas.height = height || Math.ceil(h / canvas.scale);
     after(canvas.width, canvas.height);
   };
   fit();
-  new ResizeObserver(fit).observe(box);
+  new ResizeObserver(() => requestAnimationFrame(fit)).observe(box); // a frame later, or the browser reports a loop
 }
 
 const brush = (ctx) => (x, y, w, h, color) => { ctx.fillStyle = color; ctx.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };

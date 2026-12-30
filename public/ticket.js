@@ -74,7 +74,7 @@
     drawQueue();
   }, 1000);
 
-  $("note-form").addEventListener("submit", (event) => {
+  $("note-form").querySelector("button[type=submit]").addEventListener("click", (event) => { // Enter presses it too
     event.preventDefault();
     const text = $("note-text").value.trim();
     if (!text) return;
