@@ -35,6 +35,7 @@ There are four more: `office.js` is the office above, `building.js` is the exper
 
 The [music page](https://shan-seneca-portfolio.web.app/music) has its own: `choir.js` sings a chorale in four parts, `compare.js`, `stage.js` and `cue.js` are small copies of three MuseScore plugins, and `register.js` is an anniversary desk.
 `sound.js` makes every sound with Web Audio, and `building.js` draws the floors of `floors-work.js` or `floors-music.js`.
+`dock.js` is the like and the mute button in the corner. The likes are one number in Firebase's Realtime Database, read as a stream; `database.rules.json` lets a visitor add one and nothing else.
 
 ## Run it
 

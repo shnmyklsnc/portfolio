@@ -17,9 +17,11 @@
   let song = null, open = 0;
 
   function toggle(i) {
-    PARTS[i].on = !PARTS[i].on;
+    // Before the song a press lets the section be heard alone, and in it a press hushes it
+    PARTS[i].on = song ? !PARTS[i].on : true;
     toggles[i].setAttribute("aria-pressed", PARTS[i].on);
     PARTS[i].line?.set({ pan: PARTS[i].pan, gain: PARTS[i].on ? 1.7 : 0, wet: 0.5 });
+    if (!song) SOUND.phrase([[0, 1, PARTS[i].kind, CHORALE[0][i]]], { pan: PARTS[i].pan, gain: 1.7, wet: 0.5 });
   }
   toggles.forEach((b, i) => b.addEventListener("click", () => toggle(i)));
   button.addEventListener("click", () => {
@@ -28,7 +30,7 @@
     song = SOUND.loop({ events, beats: 16, bpm: 76, sing: (part) => ({ line: PARTS[part].line, kind: PARTS[part].kind }), ended: () => {
       song = null;
       button.textContent = "Sing";
-      PARTS.forEach((p) => { p.line.set({ gain: 0, wet: 0 }); p.line.close(); });
+      PARTS.forEach((p) => { p.line.set({ gain: 0, wet: 0 }); p.line.close(); p.line = null; });
     } });
     button.textContent = "Stop";
   });

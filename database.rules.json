@@ -1,0 +1,10 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "likes": {
+      ".read": true,
+      ".write": "data.isNumber() && newData.isNumber() && newData.val() === data.val() + 1"
+    }
+  }
+}

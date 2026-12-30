@@ -11,6 +11,7 @@
     if (!first || since < 0.8) return;
     first.ok = true;
     since = 0;
+    SOUND.phrase([[0, 0.3, "piano", 76], [0.12, 0.5, "piano", 83]]);
   });
 
   fitCanvas(canvas, H, (W) => { if (!guests.length) for (let i = 0; i < 4; i++) { come(); guests[i].x = W * 0.56 + 14 + i * 20; } });

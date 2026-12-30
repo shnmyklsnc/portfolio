@@ -45,12 +45,14 @@
     mix = MIX[b.dataset.mix];
     mixes.forEach((o) => o.setAttribute("aria-pressed", o === b));
     seat();
+    if (!song) SOUND.phrase(players.map((p, i) => [0, 1.2, p.kind, CHORALE[0][i]]), { wet: mix.room });
   }));
 
   canvas.addEventListener("pointerdown", (event) => {
     const p = spotOn(canvas, event);
     held = players.find((o) => Math.abs(spot(o).x - p.x) < 14 && p.y > spot(o).y - 28 && p.y < spot(o).y + 10) || null;
     if (held) { canvas.setPointerCapture(event.pointerId); event.preventDefault(); }
+    if (held && !song) SOUND.phrase([[0, 0.8, held.kind, CHORALE[0][players.indexOf(held)]]], values(held));
   });
   canvas.addEventListener("pointermove", (event) => {
     const p = spotOn(canvas, event);

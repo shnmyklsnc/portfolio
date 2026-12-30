@@ -1,7 +1,11 @@
 // The sounds of the music demos, made with Web Audio: four choir sections, a few instruments and drums.
 // Nothing plays before a press, one thing plays at a time, and it stops when the page is hidden.
 const SOUND = (() => {
+  let hush = false;
+  try { hush = localStorage.getItem("muted") === "1"; } catch { /* no storage here: the sound is on */ }
   let audio = null, master = null, room = null, noise = null, playing = null;
+
+  const LEVEL = 0.55;
 
   function start() {
     if (!audio) {
@@ -9,7 +13,7 @@ const SOUND = (() => {
       if (navigator.audioSession) navigator.audioSession.type = "playback";
       audio = new AudioContext();
       master = audio.createGain();
-      master.gain.value = 0.55;
+      master.gain.value = hush ? 0 : LEVEL;
       const soft = audio.createDynamicsCompressor();
       master.connect(soft).connect(audio.destination);
       // The room: two seconds of fading noise
@@ -128,7 +132,14 @@ const SOUND = (() => {
   }
   document.addEventListener("visibilitychange", () => { if (document.hidden) playing?.stop(); });
 
-  return { channel, loop, phrase };
+  // A muted page still plays its scenes, only with no sound, and the choice is kept for the next visit
+  function mute(on) {
+    hush = on;
+    try { localStorage.setItem("muted", on ? "1" : "0"); } catch { /* the choice lasts for this visit */ }
+    master?.gain.setTargetAtTime(on ? 0 : LEVEL, audio.currentTime, 0.03);
+  }
+
+  return { channel, loop, phrase, mute, muted: () => hush };
 })();
 
 // Eight chords for four voices, two beats each: soprano, alto, tenor, bass

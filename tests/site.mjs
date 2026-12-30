@@ -25,6 +25,31 @@ await new Promise((ready) => server.once("listening", ready));
 const url = `http://127.0.0.1:${server.address().port}/`;
 const browser = await chromium.launch();
 
+// A stand-in for the database of likes: a stream for every open page, and one more with each PUT
+let likes = 41, streams = [], open = true;
+const store = createServer(async (req, res) => {
+  const cors = { "access-control-allow-origin": "*", "access-control-allow-methods": "PUT", "access-control-allow-headers": "*" };
+  if (req.method === "OPTIONS") return res.writeHead(204, cors).end();
+  if (req.method === "PUT") {
+    let body = "";
+    for await (const part of req) body += part;
+    if (!open || body !== '{".sv":{"increment":1}}') return res.writeHead(401, cors).end("{}");
+    likes += 1;
+    streams.forEach((s) => s.write(`event: put\ndata: {"path":"/","data":${likes}}\n\n`));
+    return res.writeHead(200, { ...cors, "content-type": "application/json" }).end(`${likes}`);
+  }
+  res.writeHead(200, { ...cors, "content-type": "text/event-stream" }).write(`event: put\ndata: {"path":"/","data":${likes}}\n\n`);
+  streams.push(res);
+}).listen(0, "127.0.0.1");
+await new Promise((ready) => store.once("listening", ready));
+const near = `http://127.0.0.1:${store.address().port}/likes.json`;
+const plain = browser.newPage.bind(browser);
+browser.newPage = async (options) => {
+  const made = await plain(options);
+  await made.route("**/dock.js", async (route) => route.fulfill({ contentType: "text/javascript", body: (await readFile(join(root, "dock.js"), "utf8")).replace(/https:[^"]*likes\.json/, near) }));
+  return made;
+};
+
 for (const file of ["index", "music"]) for (const colorScheme of ["light", "dark"]) {
   for (const [size, [width, height]] of Object.entries(sizes)) {
     const name = `${file}-${size}`;
@@ -122,7 +147,7 @@ await page.click("#check-in");
 await page.waitForFunction(() => document.querySelector("#checked").textContent === "1 checked", null, { timeout: 15000 });
 
 // Every music button is heard, on an iPhone on silent too (its audio session must be "playback")
-for (const [file, buttons] of [["music.html", ["#sing", ".jobs button", "#take", "#keep", "#stage-play", "#magnet"]], ["", ["#take", "#stage-play", "#magnet"]]]) {
+for (const [file, buttons] of [["music.html", ["#sections button:first-child", "#sing", ".jobs button", "#take", "#keep", "#stage-mixes button", "#stage-play", "#magnet", "#check-in"]], ["", ["#take", "#stage-play", "#magnet"]]]) {
   const music = await browser.newPage({ viewport: { width: 1366, height: 768 } });
   await music.addInitScript(() => {
     Object.defineProperty(navigator, "audioSession", { value: { type: "auto" } });
@@ -144,7 +169,34 @@ for (const [file, buttons] of [["music.html", ["#sing", ".jobs button", "#take",
     assert.equal(await music.evaluate(() => navigator.audioSession.type), "playback");
     await music.waitForTimeout(1200);
   }
+  // Muted, it is silent, and stays so on the next visit
+  const say = music.locator(".dock button").last();
+  await say.click();
+  await music.locator("#magnet").click();
+  await music.waitForTimeout(1200);
+  assert.ok((await music.evaluate(() => loudness())) < 0.001, "muted, and still heard");
+  await music.reload({ waitUntil: "networkidle" });
+  assert.equal(await say.getAttribute("aria-pressed"), "false");
   await music.close();
+}
+
+// A like shows on every open page at once, counts once for a browser, and is taken back when the database says no
+{
+  const [one, two] = [await browser.newPage(), await browser.newPage()], number = (page) => page.locator(".dock span");
+  for (const page of [one, two]) { await page.goto(url); await page.waitForFunction(() => document.querySelector(".dock span").textContent === "41"); }
+  await one.locator(".dock button").first().click();
+  for (const page of [one, two]) await page.waitForFunction(() => document.querySelector(".dock span").textContent === "42");
+  await one.locator(".dock button").first().click();
+  await one.reload();
+  await one.waitForFunction(() => document.querySelector(".dock span").textContent === "42");
+  assert.equal(await one.locator(".dock button").first().getAttribute("aria-pressed"), "true");
+  assert.equal(likes, 42);
+  open = false;
+  await two.locator(".dock button").first().click();
+  await two.waitForFunction(() => document.querySelector(".dock button").getAttribute("aria-pressed") === "false");
+  assert.equal(await number(two).innerText(), "42");
+  await one.close();
+  await two.close();
 }
 
 // The same plugins behind tabs on the main page
@@ -176,4 +228,6 @@ for (const file of ["index", "music"]) {
 
 await browser.close();
 server.close();
+store.closeAllConnections();
+store.close();
 console.log("site ok");
