@@ -1,0 +1,95 @@
+// Opens the site in a headless browser: no sideways scroll, every picture loads, and every demo works.
+//   npm test                    checks only
+//   npm test -- <folder>        also saves pictures there
+import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import { readFile } from "node:fs/promises";
+import { extname, join } from "node:path";
+import { chromium } from "playwright";
+
+const root = join(import.meta.dirname, "..", "public");
+const out = process.argv[2];
+const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".pdf": "application/pdf" };
+const sizes = { phone: [390, 844], tablet: [820, 1180], laptop: [1366, 768], desktop: [1920, 1080] };
+
+const server = createServer(async (req, res) => {
+  const path = req.url === "/" ? "/index.html" : req.url;
+  try {
+    const body = await readFile(join(root, path));
+    res.writeHead(200, { "content-type": types[extname(path)] }).end(body);
+  } catch {
+    res.writeHead(404).end();
+  }
+}).listen(0, "127.0.0.1");
+await new Promise((ready) => server.once("listening", ready));
+const url = `http://127.0.0.1:${server.address().port}/`;
+const browser = await chromium.launch();
+
+for (const colorScheme of ["light", "dark"]) {
+  for (const [name, [width, height]] of Object.entries(sizes)) {
+    const page = await browser.newPage({ viewport: { width, height }, colorScheme });
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(String(e)));
+    page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
+    await page.goto(url, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.querySelectorAll("img").forEach((i) => (i.loading = "eager")));
+    await page.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth));
+    assert.ok((await page.evaluate(() => document.documentElement.scrollWidth)) <= width, `${name}: scrolls sideways`);
+    assert.deepEqual(errors, []);
+    const dead = await page.evaluate(() => [...document.querySelectorAll("a[href^='#'], [aria-controls], [for]")]
+      .map((e) => e.getAttribute("href")?.slice(1) || e.getAttribute("aria-controls") || e.getAttribute("for")).filter((id) => !document.getElementById(id)));
+    assert.deepEqual(dead, []);
+    if (out) await page.waitForTimeout(6000);
+    if (out) await page.screenshot({ path: `${out}/${name}-${colorScheme}.png`, fullPage: true });
+    await page.close();
+  }
+}
+
+const page = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+await page.goto(url);
+await page.fill("#task-text", "Water the plant");
+await page.click("#task-form button");
+const task = page.locator("#tasks li", { hasText: "Water the plant" });
+assert.match(await task.innerText(), /in the queue|on its way/);
+await page.waitForFunction(() => [...document.querySelectorAll("#tasks li")].some((li) => li.innerText.includes("Water the plant") && li.className === "merged"), null, { timeout: 90000 });
+assert.match(await task.innerText(), /merged/);
+if (out) await page.screenshot({ path: `${out}/office.png` });
+for (const button of await page.locator(".jobs button").all()) await button.click();
+
+await page.click("#pool-add");
+await page.waitForFunction(() => document.querySelectorAll("#pool-tags span").length === 4);
+await page.click("#pool-limit");
+await page.waitForFunction(() => document.querySelector("#pool-log").innerText.includes("hits its limit"));
+await page.waitForFunction(() => document.querySelector("#pool-log").innerText.includes("from its checkpoint"), null, { timeout: 20000 });
+const stamps = await page.locator("#pool-log b").allInnerTexts();
+assert.deepEqual(stamps.map(Number), stamps.map(Number).sort((a, b) => a - b));
+
+await page.click("#grader-trick");
+await page.click("#grader-go");
+await page.waitForFunction(() => document.querySelector("#grader-say").textContent.startsWith("Injection caught"), null, { timeout: 15000 });
+assert.equal(await page.innerText("#grader-total"), "13 / 15");
+await page.click("#grader-go");
+assert.match(await page.innerText("#grader-say"), /draft in Google Classroom/);
+
+await page.locator("#gradebook button").nth(3).click();
+await page.click("#class-backup");
+await page.waitForFunction(() => document.querySelectorAll("#gradebook span")[3].textContent === "17 / 20", null, { timeout: 20000 });
+
+await page.click("#filters [data-kind=status]");
+assert.equal(await page.locator("#events li").count(), 3);
+await page.click("#filters [data-kind=all]");
+assert.equal(await page.locator("#events li").count(), 7);
+await page.click("#tab-note");
+await page.click("#note-form button");
+assert.equal(await page.locator("#queue li").count(), 1);
+if (out) await page.screenshot({ path: `${out}/demo.png` });
+await page.waitForSelector("#thread .private", { timeout: 8000 });
+assert.equal(await page.innerText("#status"), "Pending");
+assert.equal(await page.locator("#queue li").count(), 0);
+await page.click("#tab-timeline");
+assert.equal(await page.locator("#events li").count(), 9);
+if (out) await page.screenshot({ path: `${out}/demo-after.png` });
+
+await browser.close();
+server.close();
+console.log("site ok");

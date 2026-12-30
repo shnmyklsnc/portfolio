@@ -1,0 +1,7 @@
+{
+  "name": "portfolio",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node tests/site.mjs" },
+  "devDependencies": { "playwright": "1.65.0" }
+}
