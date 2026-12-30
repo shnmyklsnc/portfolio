@@ -19,10 +19,16 @@ The scenes are drawn in code on a canvas.
 
 Each one is a mockup with made-up data, and you can play with all of them on the site.
 
-| | |
-|---|---|
-| <a href="https://shan-seneca-portfolio.web.app/#crew"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pool-dark.gif"><img src="docs/pool-light.gif" width="400" alt="Laptops take tasks from a shared queue. One reaches its limit and another goes on with its task."></picture></a><br>`pool.js`: a processor pool with task migration and Lamport clocks | <a href="https://shan-seneca-portfolio.web.app/#grading"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/grader-dark.gif"><img src="docs/grader-light.gif" width="400" alt="A paper moves from the grader to a reviewer and then to the teacher, with a red flag on it."></picture></a><br>`grader.js`: a grader that catches a hidden prompt injection |
-| <a href="https://shan-seneca-portfolio.web.app/#zendesk"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/ticket-dark.gif"><img src="docs/ticket-light.gif" width="400" alt="A Zendesk ticket. A scheduled private note posts itself and the status changes to Pending."></picture></a><br>`ticket.js`: a Zendesk ticket with two sidebar apps | <a href="https://shan-seneca-portfolio.web.app/#birdview"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/birdview-dark.gif"><img src="docs/birdview-light.gif" width="400" alt="Pixel people in a camera view, and the same people as a heatmap on the floor plan."></picture></a><br>`birdview.js`: a camera view mapped to a floor plan with a homography |
+<table>
+  <tr>
+    <td width="50%" valign="top"><a href="https://shan-seneca-portfolio.web.app/#crew"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/pool-dark.gif"><img src="docs/pool-light.gif" width="400" alt="Laptops take tasks from a shared queue. One reaches its limit and another goes on with its task."></picture></a><br><code>pool.js</code>: a processor pool with task migration and Lamport clocks</td>
+    <td width="50%" valign="top"><a href="https://shan-seneca-portfolio.web.app/#grading"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/grader-dark.gif"><img src="docs/grader-light.gif" width="400" alt="A paper moves from the grader to a reviewer and then to the teacher, with a red flag on it."></picture></a><br><code>grader.js</code>: a grader that catches a hidden prompt injection</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><a href="https://shan-seneca-portfolio.web.app/#zendesk"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/ticket-dark.gif"><img src="docs/ticket-light.gif" width="400" alt="A Zendesk ticket. A scheduled private note posts itself and the status changes to Pending."></picture></a><br><code>ticket.js</code>: a Zendesk ticket with two sidebar apps</td>
+    <td width="50%" valign="top"><a href="https://shan-seneca-portfolio.web.app/#birdview"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/birdview-dark.gif"><img src="docs/birdview-light.gif" width="400" alt="Pixel people in a camera view, and the same people as a heatmap on the floor plan."></picture></a><br><code>birdview.js</code>: a camera view mapped to a floor plan with a homography</td>
+  </tr>
+</table>
 
 There are three more: `office.js` is the office above, `building.js` is the experience section as a building with an elevator, and `classapp.js` is homework that goes up in parts while a backup runs.
 `pixel.js` draws the small people and holds the helpers that every scene shares.
