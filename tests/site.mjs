@@ -71,6 +71,9 @@ assert.equal(await page.innerText("#grader-total"), "13 / 15");
 await page.click("#grader-go");
 assert.match(await page.innerText("#grader-say"), /draft in Google Classroom/);
 
+await page.locator("#campus").scrollIntoViewIfNeeded();
+await page.waitForFunction(() => document.querySelector("#campus-year").textContent === "2026", null, { timeout: 20000 });
+
 await page.locator("#gradebook button").nth(3).click();
 await page.click("#class-backup");
 await page.waitForFunction(() => document.querySelectorAll("#gradebook span")[3].textContent === "17 / 20", null, { timeout: 20000 });

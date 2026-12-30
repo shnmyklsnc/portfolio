@@ -36,7 +36,7 @@
         <a href="mailto:shnmyklsnc.work@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/shanmykel-ace-dc/" target="_blank" rel="noopener">LinkedIn</a>
         <a href="https://github.com/shnmyklsnc" target="_blank" rel="noopener">GitHub</a>
-        <a href="Shanmykel-Dela-Cruz-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a href="Shanmykel-Dela-Cruz-Resume.pdf" target="_blank" rel="noopener">Resume<svg class="out" viewBox="0 0 9 9" aria-hidden="true"><path d="M3 0h6v6H7V3.4L1.4 9 0 7.6 5.6 2H3z"/></svg></a>
       </nav>
     </div>
   </header>
@@ -118,15 +118,57 @@
           <button type="button" class="small">Print a card</button>
         </div>
       </li>
-      <li data-scene="school">
-        <div class="floor"><canvas aria-hidden="true"></canvas></div>
-        <div class="text">
-          <h3>Education</h3>
-          <p><b>MS Computer Science</b>, University of the Philippines Los Baños, 2026 to now</p>
-          <p><b>BS Computer Science</b>, Visayas State University, 2021 to 2025</p>
-        </div>
-      </li>
       </ol>
+    </div>
+  </section>
+
+  <section class="wrap" id="education" aria-labelledby="h-education">
+    <h2 id="h-education">Education and papers</h2>
+    <div class="projects">
+      <article class="project" style="--c: #9fd0b0">
+        <div class="text degrees">
+          <div>
+            <p class="when">2026 to now</p>
+            <h3>MS Computer Science</h3>
+            <p class="where">University of the Philippines Los Baños</p>
+          </div>
+          <div>
+            <p class="when">2021 to 2025</p>
+            <h3>BS Computer Science</h3>
+            <p class="where">Visayas State University</p>
+          </div>
+        </div>
+        <figure class="window">
+          <figcaption class="bar"><span>From VSU to UPLB</span><span class="tag">Mockup</span></figcaption>
+          <div class="stage">
+            <canvas id="campus" role="img" aria-label="Pixel Shan studies outside one school, throws a graduation cap, then walks to the next school"></canvas>
+            <div class="tags" id="campus-tags" aria-hidden="true"><span class="sign">VSU</span><span class="sign">UPLB</span><span id="campus-year">2021</span></div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="project" id="birdview" style="--c: #8db4ec">
+        <div class="text">
+          <h3><canvas data-icon="bird" aria-hidden="true"></canvas>Birdview</h3>
+          <p class="when">Published, PCSC 2026</p>
+          <p class="tools">Human Crowd Density Visualization Tool from Video Feed to Floor Plan using Deep Learning and Homography</p>
+          <p>My undergraduate thesis, with M. A. J. Regis. It finds the people in a video, maps them onto the floor plan with a homography and draws the crowd as a heatmap.</p>
+          <p>The mean error on the floor is 14.6 pixels. Move over either view and the crowd follows you.</p>
+        </div>
+        <figure class="window">
+          <figcaption class="bar"><span>From camera to floor plan</span><span class="tag">Mockup</span></figcaption>
+          <div class="views">
+            <div>
+              <div class="stage"><canvas id="camera" role="img" aria-label="A room seen from a camera. Pixel people walk around, each in a detection box."></canvas></div>
+              <p class="label">Camera view</p>
+            </div>
+            <div>
+              <div class="stage"><canvas id="plan" role="img" aria-label="The floor plan of the same room. The crowded spots glow from blue to red."></canvas></div>
+              <p class="label">Floor plan</p>
+            </div>
+          </div>
+        </figure>
+      </article>
     </div>
   </section>
 
@@ -278,28 +320,6 @@
         </div>
       </article>
 
-      <article class="project" id="birdview" style="--c: #8db4ec">
-        <div class="text">
-          <h3><canvas data-icon="bird" aria-hidden="true"></canvas>Birdview</h3>
-          <p class="tools">Python, YOLO pose model, homography</p>
-          <p>My undergraduate thesis, published at PCSC 2026 with M. A. J. Regis. It finds the people in a video, maps them onto the floor plan with a homography and draws the crowd as a heatmap.</p>
-          <p>The mean error on the floor is 14.6 pixels. Move over either view and the crowd follows you.</p>
-        </div>
-        <figure class="window">
-          <figcaption class="bar"><span>From camera to floor plan</span><span class="tag">Mockup</span></figcaption>
-          <div class="views">
-            <div>
-              <div class="stage"><canvas id="camera" role="img" aria-label="A room seen from a camera. Pixel people walk around, each in a detection box."></canvas></div>
-              <p class="label">Camera view</p>
-            </div>
-            <div>
-              <div class="stage"><canvas id="plan" role="img" aria-label="The floor plan of the same room. The crowded spots glow from blue to red."></canvas></div>
-              <p class="label">Floor plan</p>
-            </div>
-          </div>
-        </figure>
-      </article>
-
       <article class="project" id="class-app" style="--c: #ef9184">
         <div class="text">
           <h3><canvas data-icon="school" aria-hidden="true"></canvas>Class management web app</h3>
@@ -334,6 +354,7 @@
 <script src="pool.js"></script>
 <script src="grader.js"></script>
 <script src="ticket.js"></script>
+<script src="campus.js"></script>
 <script src="birdview.js"></script>
 <script src="classapp.js"></script>
 </body>

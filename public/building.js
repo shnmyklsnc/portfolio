@@ -10,8 +10,8 @@
   let carY = null, want = 0, hovered = -1, stepped = 0;
 
   const bottom = (f) => f.canvas.getBoundingClientRect().bottom + scrollY;
-  const wall = { teach: "#8fc1a9", sync: "#a9b8e0", map: "#e8c08a", tickets: "#c9a3c4", print: "#8fc7d8", school: "#e0a58f" };
-  const place = { teach: (W) => W - 18, sync: (W) => SHAFT + 16 + (W - SHAFT - 34) / 4, map: (W) => W - 18, tickets: (W) => W * 0.52, print: (W) => W * 0.46, school: (W) => W * 0.6 };
+  const wall = { teach: "#8fc1a9", sync: "#a9b8e0", map: "#e8c08a", tickets: "#c9a3c4", print: "#8fc7d8" };
+  const place = { teach: (W) => W - 18, sync: (W) => SHAFT + 16 + (W - SHAFT - 34) / 4, map: (W) => W - 18, tickets: (W) => W * 0.52, print: (W) => W * 0.46 };
 
   function table(box, x, y, w) {
     box(x, y - 13, w, 3, "#a86b42"); box(x, y - 10, w, 5, "#8a5434");
@@ -84,18 +84,6 @@
       }
       box(x, F - 24, 40, 18, "#d9d4e6"); box(x, F - 24, 40, 4, "#a49dba"); box(x + 31, F - 16, 4, 4, go < 1 ? "#f0a929" : "#4c9f70");
       box(x + 4, F - 6, 6, 6, "#6b6777"); box(x + 30, F - 6, 6, 6, "#6b6777");
-    },
-    // The ground floor: a library and a diploma
-    school({ box, W, F }) {
-      const left = SHAFT + 8, tall = Math.floor((F - 14) / 3), x = W - 34;
-      box(left, 12, 44, F - 12, "#7b4f34");
-      for (let r = 0; r < 3; r++) {
-        const y = 14 + r * tall;
-        box(left + 2, y, 40, tall - 3, "#4e3040");
-        for (let k = 0; k < 9; k++) { const h = Math.min(tall - 4, 8 + (k * 7 + r) % 4); box(left + 4 + k * 4, y + tall - 3 - h, 3, h, ["#e2574c", "#3b7dd8", "#f0a929", "#4c9f70", "#9a5bb0"][(k + r * 2) % 5]); }
-      }
-      box(x, 12, 24, 17, "#7b4f34"); box(x + 2, 14, 20, 13, "#fffaf0"); box(x + 5, 17, 14, 1, "#a49dba"); box(x + 5, 20, 10, 1, "#a49dba"); box(x + 14, 22, 4, 4, "#e2574c");
-      box(W - 16, F - 7, 8, 7, "#c05c3c"); box(W - 15, F - 15, 2, 8, "#4f9457"); box(W - 11, F - 19, 2, 12, "#4f9457");
     },
   };
 

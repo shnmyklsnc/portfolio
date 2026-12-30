@@ -30,7 +30,7 @@ Each one is a mockup with made-up data, and you can play with all of them on the
   </tr>
 </table>
 
-There are three more: `office.js` is the office above, `building.js` is the experience section as a building with an elevator, and `classapp.js` is homework that goes up in parts while a backup runs.
+There are four more: `office.js` is the office above, `building.js` is the experience section as a building with an elevator, `campus.js` is the walk from one school to the next and `classapp.js` is homework that goes up in parts while a backup runs.
 `pixel.js` draws the small people and holds the helpers that every scene shares.
 
 ## Run it
