@@ -41,7 +41,7 @@
     const more = total !== null && value > total;
     total = value;
     show();
-    if (more && !PIXEL_STILL) like.animate([{ transform: "scale(1)" }, { transform: "scale(1.14)" }, { transform: "scale(1)" }], { duration: 260, easing: "steps(4)" });
+    if (more && !PIXEL_STILL) like.firstChild.animate([{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }], { duration: 260, easing: "steps(4)" });
   }
 
   // The stream is open only while the page is seen, as the free plan has 100 at a time
@@ -68,5 +68,14 @@
   });
   sound.addEventListener("click", () => { SOUND.mute(!SOUND.muted()); show(); });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", show);
+
+  // Away on the way down; the style sheet hides it on small screens only. The end of the page has room for it.
+  let last = scrollY;
+  addEventListener("scroll", () => {
+    const y = Math.max(0, scrollY), end = y + innerHeight > document.documentElement.scrollHeight - 40;
+    if (Math.abs(y - last) < 6 && !end) return;
+    dock.classList.toggle("away", y > last && y > 40 && !end);
+    last = y;
+  }, { passive: true });
   show();
 })();

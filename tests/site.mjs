@@ -13,7 +13,7 @@ const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascrip
 const sizes = { phone: [390, 844], tablet: [820, 1180], laptop: [1366, 768], desktop: [1920, 1080] };
 
 const server = createServer(async (req, res) => {
-  const path = req.url === "/" ? "/index.html" : req.url;
+  const asked = req.url.split("?")[0], path = asked === "/" ? "/index.html" : asked;
   try {
     const body = await readFile(join(root, path));
     res.writeHead(200, { "content-type": types[extname(path)] }).end(body);
@@ -46,7 +46,7 @@ const near = `http://127.0.0.1:${store.address().port}/likes.json`;
 const plain = browser.newPage.bind(browser);
 browser.newPage = async (options) => {
   const made = await plain(options);
-  await made.route("**/dock.js", async (route) => route.fulfill({ contentType: "text/javascript", body: (await readFile(join(root, "dock.js"), "utf8")).replace(/https:[^"]*likes\.json/, near) }));
+  await made.route("**/dock.js*", async (route) => route.fulfill({ contentType: "text/javascript", body: (await readFile(join(root, "dock.js"), "utf8")).replace(/https:[^"]*likes\.json/, near) }));
   return made;
 };
 
@@ -197,6 +197,29 @@ for (const [file, buttons] of [["music.html", ["#sections button:first-child", "
   assert.equal(await number(two).innerText(), "42");
   await one.close();
   await two.close();
+}
+
+// On a phone the corner stays inside the page's margin, looks the same after a tap, and is away from the demos on the way down
+for (const file of ["", "music.html"]) {
+  const context = await browser.newContext({ viewport: { width: 390, height: 664 }, isMobile: true, hasTouch: true });
+  const phone = await context.newPage(), like = phone.locator(".dock button").first();
+  await phone.route("**/likes.json", (route) => route.abort());
+  await phone.goto(url + file);
+  const scroll = (y) => phone.evaluate((y) => { scrollTo({ top: y, behavior: "instant" }); return new Promise((done) => requestAnimationFrame(() => setTimeout(done, 300))); }, y);
+  const shown = () => phone.evaluate(() => getComputedStyle(document.querySelector(".dock")).visibility === "visible");
+  const before = await like.evaluate((e) => getComputedStyle(e).backgroundColor);
+  assert.equal(await phone.evaluate(() => innerWidth - document.querySelector(".dock").getBoundingClientRect().right), 19);
+  await like.tap();
+  await phone.waitForTimeout(400);
+  assert.equal(await like.evaluate((e) => getComputedStyle(e).backgroundColor), before);
+  assert.ok(await shown(), "no corner at the top");
+  await scroll(1500);
+  assert.ok(!(await shown()), "the corner covers the page on the way down");
+  await scroll(1300);
+  assert.ok(await shown(), "the corner is not back on the way up");
+  await scroll(1e6);
+  assert.ok(await shown(), "no corner at the end");
+  await context.close();
 }
 
 // The same plugins behind tabs on the main page
