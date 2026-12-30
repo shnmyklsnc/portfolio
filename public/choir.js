@@ -19,12 +19,12 @@
   function toggle(i) {
     PARTS[i].on = !PARTS[i].on;
     toggles[i].setAttribute("aria-pressed", PARTS[i].on);
-    PARTS[i].line?.set({ pan: PARTS[i].pan, gain: PARTS[i].on ? 1 : 0, wet: 0.5 });
+    PARTS[i].line?.set({ pan: PARTS[i].pan, gain: PARTS[i].on ? 1.7 : 0, wet: 0.5 });
   }
   toggles.forEach((b, i) => b.addEventListener("click", () => toggle(i)));
   button.addEventListener("click", () => {
     if (song) { song.stop(); return; }
-    PARTS.forEach((p) => { p.line = SOUND.channel({ pan: p.pan, gain: p.on ? 1 : 0, wet: 0.5 }); });
+    PARTS.forEach((p) => { p.line = SOUND.channel({ pan: p.pan, gain: p.on ? 1.7 : 0, wet: 0.5 }); });
     song = SOUND.loop({ events, beats: 16, bpm: 76, sing: (part) => ({ line: PARTS[part].line, kind: PARTS[part].kind }), ended: () => {
       song = null;
       button.textContent = "Sing";
