@@ -1,10 +1,12 @@
-// The sounds of the music demos, made with Web Audio: four choir sections and a few instruments.
-// Nothing plays before a press, one loop plays at a time, and it stops when the page is hidden.
+// The sounds of the music demos, made with Web Audio: four choir sections, a few instruments and drums.
+// Nothing plays before a press, one thing plays at a time, and it stops when the page is hidden.
 const SOUND = (() => {
-  let audio = null, master = null, room = null, playing = null;
+  let audio = null, master = null, room = null, noise = null, playing = null;
 
   function start() {
     if (!audio) {
+      // An iPhone on silent mutes Web Audio, unless the page says that it plays sound on purpose
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
       audio = new AudioContext();
       master = audio.createGain();
       master.gain.value = 0.55;
@@ -16,6 +18,8 @@ const SOUND = (() => {
       room = audio.createConvolver();
       room.buffer = echo;
       room.connect(master);
+      noise = audio.createBuffer(1, audio.sampleRate / 4, audio.sampleRate);
+      noise.getChannelData(0).forEach((_, i, data) => { data[i] = Math.random() * 2 - 1; });
     }
     audio.resume();
     return audio;
@@ -51,6 +55,27 @@ const SOUND = (() => {
     if (kind === "piano") {
       env.gain.setValueAtTime(0, when); env.gain.linearRampToValueAtTime(0.32, when + 0.005); env.gain.exponentialRampToValueAtTime(0.002, when + 1.4);
       [[1, 1], [2, 0.4], [3, 0.16], [4, 0.07]].forEach(([k, level]) => tone("sine", pitch * k, env, level));
+      return;
+    }
+    if (kind === "guitar") {
+      const dark = audio.createBiquadFilter();
+      dark.type = "lowpass"; dark.frequency.setValueAtTime(2600, when); dark.frequency.exponentialRampToValueAtTime(500, end); dark.connect(env);
+      env.gain.setValueAtTime(0, when); env.gain.linearRampToValueAtTime(0.14, when + 0.004); env.gain.exponentialRampToValueAtTime(0.002, end + 0.3);
+      tone("sawtooth", pitch, dark); tone("sawtooth", pitch * 1.004, dark, 0.6);
+      return;
+    }
+    if (kind === "kick") {
+      const o = audio.createOscillator();
+      env.gain.setValueAtTime(0.9, when); env.gain.exponentialRampToValueAtTime(0.002, when + 0.28);
+      o.frequency.setValueAtTime(130, when); o.frequency.exponentialRampToValueAtTime(46, when + 0.12);
+      o.connect(env); o.start(when); o.stop(when + 0.3);
+      return;
+    }
+    if (kind === "snare" || kind === "hat") {
+      const hit = audio.createBufferSource(), high = audio.createBiquadFilter(), [cut, level, fade] = kind === "hat" ? [7000, 0.16, 0.05] : [1400, 0.4, 0.17];
+      hit.buffer = noise; high.type = "highpass"; high.frequency.value = cut;
+      env.gain.setValueAtTime(level, when); env.gain.exponentialRampToValueAtTime(0.002, when + fade);
+      hit.connect(high).connect(env); hit.start(when); hit.stop(when + fade + 0.02);
       return;
     }
     const attack = VOWEL[kind] ? 0.12 : TONE[kind][3], peak = VOWEL[kind] ? 0.4 : TONE[kind][2];
@@ -92,9 +117,18 @@ const SOUND = (() => {
     };
     return playing;
   }
+
+  // Plays a phrase once. Its notes are [when, how long, sound, midi], with the times in seconds.
+  function phrase(notes, mix = {}) {
+    playing?.stop();
+    const at = start(), began = at.currentTime + 0.06, line = channel(mix);
+    notes.forEach(([when, long, kind, midi]) => note(line, kind, midi, began + when, long));
+    const timer = setTimeout(() => playing.stop(), (Math.max(...notes.map(([when, long]) => when + long)) + 1.5) * 1000);
+    playing = { stop: () => { clearTimeout(timer); playing = null; line.set({ gain: 0, wet: 0 }); line.close(); } };
+  }
   document.addEventListener("visibilitychange", () => { if (document.hidden) playing?.stop(); });
 
-  return { channel, loop };
+  return { channel, loop, phrase };
 })();
 
 // Eight chords for four voices, two beats each: soprano, alto, tenor, bass

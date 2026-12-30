@@ -10,6 +10,12 @@
     caught = caught < CUTS.length ? caught + 1 : 0;
     goal = caught ? FIT[caught - 1] : EVEN;
     button.textContent = caught < CUTS.length ? "Magnet" : "Let go";
+    // The film starts over, with a chord on each barline and a tick on each beat
+    clock = 0;
+    SOUND.phrase(goal.slice(0, -1).flatMap((from, i) => [
+      ...[[50, 62, 66, 69], [47, 62, 66, 71], [43, 62, 67, 71], [45, 61, 64, 69]][i].map((midi) => [from, 1, "piano", midi]),
+      ...[1, 2, 3].map((beat) => [from + (goal[i + 1] - from) * beat / 4, 0, "hat"]),
+    ]).filter(([when]) => when < LONG), { wet: 0.3 });
   });
 
   // The three shots: a boat at sunset, a walk in the rain, fireworks

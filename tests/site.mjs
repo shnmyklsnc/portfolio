@@ -121,6 +121,32 @@ await page.waitForFunction(() => document.querySelector("#cue-tags span").textCo
 await page.click("#check-in");
 await page.waitForFunction(() => document.querySelector("#checked").textContent === "1 checked", null, { timeout: 15000 });
 
+// Every music button is heard, on an iPhone on silent too (its audio session must be "playback")
+for (const [file, buttons] of [["music.html", ["#sing", ".jobs button", "#take", "#keep", "#stage-play", "#magnet"]], ["", ["#take", "#stage-play", "#magnet"]]]) {
+  const music = await browser.newPage({ viewport: { width: 1366, height: 768 } });
+  await music.addInitScript(() => {
+    Object.defineProperty(navigator, "audioSession", { value: { type: "auto" } });
+    const connect = AudioNode.prototype.connect;
+    AudioNode.prototype.connect = function (to, ...rest) {
+      if (to === this.context.destination) { window.ear = this.context.createAnalyser(); ear.fftSize = 32768; connect.call(this, ear); }
+      return connect.call(this, to, ...rest);
+    };
+    window.loudness = () => { const wave = new Float32Array(32768); ear.getFloatTimeDomainData(wave); return Math.sqrt(wave.reduce((sum, v) => sum + v * v, 0) / wave.length); };
+  });
+  await music.goto(url + file, { waitUntil: "networkidle" });
+  for (const name of buttons) for (const button of await music.locator(name).all()) {
+    if (!(await button.isVisible())) await music.click({ "#stage-play": "#tab-stage", "#magnet": "#tab-cue" }[name]);
+    await button.click();
+    await music.waitForTimeout(700);
+    const loud = await music.evaluate(() => loudness());
+    if (out) console.log(`${file || "index.html"} ${await button.innerText()}: ${loud.toFixed(3)}`);
+    assert.ok(loud > 0.01, `${name} is silent`);
+    assert.equal(await music.evaluate(() => navigator.audioSession.type), "playback");
+    await music.waitForTimeout(1200);
+  }
+  await music.close();
+}
+
 // The same plugins behind tabs on the main page
 await page.goto(url);
 await page.click("#tab-stage");

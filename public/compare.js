@@ -16,8 +16,11 @@
     keep.textContent = change ? "Keep mine" : "Start over";
     take.hidden = !change;
   }
+  // The bar that was picked, on a piano. The lowest line is an E.
+  const SCALE = [64, 65, 67, 69, 71, 72, 74, 76];
+  const hear = (notes) => SOUND.phrase(notes.map(([beat, step, long]) => [beat * 0.45, long * 0.45, "piano", SCALE[step]]), { wet: 0.3 });
   function choose(yes) {
-    if (at >= CHANGES.length) { at = 0; taken = []; } else { taken[at] = yes; at += 1; since = 0; }
+    if (at >= CHANGES.length) { at = 0; taken = []; } else { hear(yes ? CHANGES[at].notes : MINE[CHANGES[at].bar]); taken[at] = yes; at += 1; since = 0; }
     show();
   }
   keep.addEventListener("click", () => choose(false));

@@ -50,6 +50,13 @@
     f.next = f.s.at + 5;
   }
 
+  // A visitor's press also plays the floor's phrase, if it has one
+  function play(f) {
+    press(f);
+    const notes = FLOORS[f.scene].sound?.(f.s.n);
+    if (notes) SOUND.phrase(notes, { gain: 1.2, wet: 0.4 });
+  }
+
   function draw(f, i, dt, t) {
     if (t !== stepped) { moveShan(dt); stepped = t; }
     const { ctx, canvas } = f, W = canvas.width, H = canvas.height, F = H - 5, box = brush(ctx);
@@ -78,8 +85,8 @@
     whileVisible(f.canvas, (dt, t) => draw(f, i, dt, t));
     f.row.addEventListener("pointerenter", (event) => { if (event.pointerType === "mouse") hovered = i; });
     f.row.addEventListener("pointerleave", () => { hovered = -1; });
-    f.canvas.addEventListener("click", () => press(f));
-    f.row.querySelector("button")?.addEventListener("click", () => press(f));
+    f.canvas.addEventListener("click", () => play(f));
+    f.row.querySelector("button")?.addEventListener("click", () => play(f));
   });
 
   const roof = document.getElementById("roof");
